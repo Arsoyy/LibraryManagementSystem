@@ -1,0 +1,159 @@
+﻿@model LibraryManagementSystem.Models.Book
+
+@{
+    ViewData["Title"] = "Create Book";
+}
+
+<h1>Create Book</h1>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+
+        <!--
+            asp-action="Create"
+            означава:
+            form-ът ще изпрати данните към
+            POST метода Create() в BooksController
+        -->
+        <form asp-action="Create">
+
+            <!-- Validation summary -->
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <!-- ========================= -->
+            <!-- TITLE -->
+            <!-- ========================= -->
+
+            <div class="form-group mb-3">
+
+                <!-- Label -->
+                <label asp-for="Title" class="control-label"></label>
+
+                <!-- Input поле -->
+                <input asp-for="Title" class="form-control" />
+
+                <!-- Validation message -->
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <!-- ========================= -->
+            <!-- DESCRIPTION -->
+            <!-- ========================= -->
+
+            <div class="form-group mb-3">
+
+                <label asp-for="Description" class="control-label"></label>
+
+                <textarea asp-for="Description" class="form-control"></textarea>
+
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <!-- ========================= -->
+            <!-- ISBN -->
+            <!-- ========================= -->
+
+            <div class="form-group mb-3">
+
+                <label asp-for="ISBN" class="control-label"></label>
+
+                <input asp-for="ISBN" class="form-control" />
+
+                <span asp-validation-for="ISBN" class="text-danger"></span>
+            </div>
+
+            <!-- ========================= -->
+            <!-- PUBLISH YEAR -->
+            <!-- ========================= -->
+
+            <div class="form-group mb-3">
+
+                <label asp-for="PublishYear" class="control-label"></label>
+
+                <input asp-for="PublishYear" class="form-control" />
+
+                <span asp-validation-for="PublishYear" class="text-danger"></span>
+            </div>
+
+            <!-- ========================= -->
+            <!-- COPIES AVAILABLE -->
+            <!-- ========================= -->
+
+            <div class="form-group mb-3">
+
+                <label asp-for="CopiesAvailable" class="control-label"></label>
+
+                <input asp-for="CopiesAvailable" class="form-control" />
+
+                <span asp-validation-for="CopiesAvailable" class="text-danger"></span>
+            </div>
+
+            <!-- ========================= -->
+            <!-- AUTHOR DROPDOWN -->
+            <!-- ========================= -->
+
+            <div class="form-group mb-3">
+
+                <label asp-for="AuthorId" class="control-label"></label>
+
+                <!--
+                    asp-items взима данните от ViewBag.AuthorId
+                -->
+                <select asp-for="AuthorId"
+                        class="form-control"
+                        asp-items="ViewBag.AuthorId">
+
+                    <option value="">-- Select Author --</option>
+
+                </select>
+
+                <span asp-validation-for="AuthorId" class="text-danger"></span>
+            </div>
+
+            <!-- ========================= -->
+            <!-- CATEGORY DROPDOWN -->
+            <!-- ========================= -->
+
+            <div class="form-group mb-3">
+
+                <label asp-for="CategoryId" class="control-label"></label>
+
+                <select asp-for="CategoryId"
+                        class="form-control"
+                        asp-items="ViewBag.CategoryId">
+
+                    <option value="">-- Select Category --</option>
+
+                </select>
+
+                <span asp-validation-for="CategoryId" class="text-danger"></span>
+            </div>
+
+            <!-- ========================= -->
+            <!-- SUBMIT BUTTON -->
+            <!-- ========================= -->
+
+            <div class="form-group">
+
+                <input type="submit"
+                       value="Create Book"
+                       class="btn btn-primary" />
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    Back to List
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+
+    @{
+        // Зарежда validation scripts
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

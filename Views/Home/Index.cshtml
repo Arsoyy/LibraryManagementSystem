@@ -1,0 +1,135 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<!-- HERO SECTION -->
+<div class="text-center mb-5">
+
+    <h1 class="display-4">
+
+        Library Management System
+
+    </h1>
+
+    <p class="lead">
+
+        Manage books, authors, categories
+        and borrowing operations easily.
+
+    </p>
+
+</div>
+
+<!-- DASHBOARD CARDS -->
+<div class="row mb-5">
+
+    <!-- TOTAL BOOKS -->
+    <div class="col-md-3">
+
+        <div class="card text-center shadow-sm">
+
+            <div class="card-body">
+
+                <h5 class="card-title">
+                    Total Books
+                </h5>
+
+                <h1>
+                    @ViewBag.TotalBooks
+                </h1>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- AUTHORS -->
+    <div class="col-md-3">
+
+        <div class="card text-center shadow-sm">
+
+            <div class="card-body">
+
+                <h5 class="card-title">
+                    Authors
+                </h5>
+
+                <h1>
+                    @ViewBag.TotalAuthors
+                </h1>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- CATEGORIES -->
+    <div class="col-md-3">
+
+        <div class="card text-center shadow-sm">
+
+            <div class="card-body">
+
+                <h5 class="card-title">
+                    Categories
+                </h5>
+
+                <h1>
+                    @ViewBag.TotalCategories
+                </h1>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- BORROWED -->
+    <div class="col-md-3">
+
+        <div class="card text-center shadow-sm">
+
+            <div class="card-body">
+
+                <h5 class="card-title">
+                    Borrowed Books
+                </h5>
+
+                <h1>
+                    @ViewBag.BorrowedBooks
+                </h1>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- QUICK ACTIONS -->
+<div class="text-center">
+
+    <a asp-controller="Books"
+       asp-action="Index"
+       class="btn btn-primary btn-lg me-2">
+
+        Browse Books
+
+    </a>
+
+    @if (User.Identity != null &&
+         User.Identity.IsAuthenticated)
+    {
+        <a asp-controller="Borrowings"
+           asp-action="MyBooks"
+           class="btn btn-success btn-lg">
+
+            My Borrowed Books
+
+        </a>
+    }
+
+</div>

@@ -1,0 +1,98 @@
+﻿@model LibraryManagementSystem.Models.Book
+
+@{
+    ViewData["Title"] = "Book Details";
+}
+
+<h1>Book Details</h1>
+
+<hr />
+
+<div class="card p-4">
+
+    <!-- Заглавие -->
+    <h3>@Model.Title</h3>
+
+    <hr />
+
+    <!--
+        dl = description list
+        dt = label
+        dd = value
+    -->
+    <dl class="row">
+
+        <!-- AUTHOR -->
+        <dt class="col-sm-3">
+            Author
+        </dt>
+
+        <dd class="col-sm-9">
+            @Model.Author?.Name
+        </dd>
+
+        <!-- CATEGORY -->
+        <dt class="col-sm-3">
+            Category
+        </dt>
+
+        <dd class="col-sm-9">
+            @Model.Category?.Name
+        </dd>
+
+        <!-- ISBN -->
+        <dt class="col-sm-3">
+            ISBN
+        </dt>
+
+        <dd class="col-sm-9">
+            @Model.ISBN
+        </dd>
+
+        <!-- PUBLISH YEAR -->
+        <dt class="col-sm-3">
+            Publish Year
+        </dt>
+
+        <dd class="col-sm-9">
+            @Model.PublishYear
+        </dd>
+
+        <!-- COPIES -->
+        <dt class="col-sm-3">
+            Available Copies
+        </dt>
+
+        <dd class="col-sm-9">
+            @Model.CopiesAvailable
+        </dd>
+
+        <!-- DESCRIPTION -->
+        <dt class="col-sm-3">
+            Description
+        </dt>
+
+        <dd class="col-sm-9">
+            @Model.Description
+        </dd>
+
+    </dl>
+
+</div>
+
+<br />
+
+<!-- EDIT BUTTON -->
+<a asp-action="Edit"
+   asp-route-id="@Model.Id"
+   class="btn btn-warning">
+
+    Edit
+</a>
+
+<!-- BACK BUTTON -->
+<a asp-action="Index"
+   class="btn btn-secondary">
+
+    Back to List
+</a>
